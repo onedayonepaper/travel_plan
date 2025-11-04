@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일본 여행 준비물 체크리스트</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇯🇵 일본 여행 준비물</h1>
+            <p class="subtitle">여행 전 꼭 챙겨야 할 준비물을 확인하세요</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">전체</span>
+                <span class="stat-value" id="total-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">완료</span>
+                <span class="stat-value" id="completed-count">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">진행률</span>
+                <span class="stat-value" id="progress-percent">0%</span>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="search-input" placeholder="🔍 준비물 검색..." class="search-input">
+            <div class="sort-controls">
+                <select id="sort-select" class="sort-select">
+                    <option value="default">기본 순서</option>
+                    <option value="category">카테고리별</option>
+                    <option value="completed">완료 상태별</option>
+                    <option value="priority">우선순위별</option>
+                    <option value="alphabetical">가나다순</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" data-category="all">전체</button>
+            <button class="category-btn" data-category="documents">📄 서류</button>
+            <button class="category-btn" data-category="clothing">👕 의류</button>
+            <button class="category-btn" data-category="electronics">📱 전자기기</button>
+            <button class="category-btn" data-category="toiletries">🧴 화장품/용품</button>
+            <button class="category-btn" data-category="money">💰 금융</button>
+            <button class="category-btn" data-category="others">🎒 기타</button>
+        </div>
+
+        <div class="add-item-section">
+            <input type="text" id="new-item-input" placeholder="준비물 항목을 입력하세요..." maxlength="50">
+            <select id="category-select">
+                <option value="documents">📄 서류</option>
+                <option value="clothing">👕 의류</option>
+                <option value="electronics">📱 전자기기</option>
+                <option value="toiletries">🧴 화장품/용품</option>
+                <option value="money">💰 금융</option>
+                <option value="others">🎒 기타</option>
+            </select>
+            <input type="number" id="quantity-input" placeholder="수량" min="1" max="99" value="1" class="quantity-input">
+            <select id="priority-select" class="priority-select">
+                <option value="normal">보통</option>
+                <option value="high">중요</option>
+                <option value="urgent">필수</option>
+            </select>
+            <button id="add-btn" class="add-btn">추가</button>
+        </div>
+
+        <div class="checklist-container">
+            <div id="checklist" class="checklist">
+                <!-- 체크리스트 항목들이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="export-btn" class="action-btn">📥 내보내기</button>
+            <button id="import-btn" class="action-btn">📤 가져오기</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+            <button id="print-btn" class="action-btn">🖨️ 인쇄</button>
+            <button id="clear-completed" class="action-btn">완료 항목 삭제</button>
+            <button id="reset-all" class="action-btn danger">전체 초기화</button>
+            <button id="dark-mode-toggle" class="action-btn">🌙 다크모드</button>
+        </div>
+    </div>
+
+    <!-- 항목 편집 모달 -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>항목 편집</h2>
+            <input type="text" id="edit-item-text" placeholder="항목명" maxlength="50">
+            <select id="edit-category-select">
+                <option value="documents">📄 서류</option>
+                <option value="clothing">👕 의류</option>
+                <option value="electronics">📱 전자기기</option>
+                <option value="toiletries">🧴 화장품/용품</option>
+                <option value="money">💰 금융</option>
+                <option value="others">🎒 기타</option>
+            </select>
+            <input type="number" id="edit-quantity-input" placeholder="수량" min="1" max="99" value="1">
+            <select id="edit-priority-select">
+                <option value="normal">보통</option>
+                <option value="high">중요</option>
+                <option value="urgent">필수</option>
+            </select>
+            <textarea id="edit-memo-input" placeholder="메모 (선택사항)" maxlength="200"></textarea>
+            <div class="modal-actions">
+                <button id="save-edit-btn" class="add-btn">저장</button>
+                <button id="cancel-edit-btn" class="action-btn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
